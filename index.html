@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcos Bonilla</title>
+    <link rel="icon" href="development.png">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header id="header">
+        <div class="logo">
+        </div>
+        <div class="menu">
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="menu-items">
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a></li>
+                <li><a href="#about"><i class="fas fa-user"></i> About Me</a></li>
+                <li><a href="#skills"><i class="fas fa-cogs"></i> Skills</a></li>
+            </ul>
+        </div>
+    </header>
+    <section id="home">
+      <div class="home-content animate-fade-in">
+        <div class="photo-wrapper angled">
+          <div class="photo-background"></div>
+          <img src="profilepic.jpeg" alt="Foto de perfil" class="profile-photo" />
+        </div>
+        <div class="home-text">
+          <h1>¡Hola! I am <span class="name">Marcos</span></h1>
+          <p class="subtitle">Frontend developer</p>
+          <p class="description">Skilled and experienced developer with strong knowledge in JavaScript, CSS, and Adobe Experience
+ Manager (AEM). Proficient in building dynamic and responsive web applications, with a strong focus on
+ front-end development and content management systems.</p>
+          <a href="cv.pdf" class="cta-button">Download CV</a>
+        </div>
+      </div>
+    </section>
+    
+    <section id="projects" class="projects">
+      <h2 class="projects-title">My Projects</h2>
+      <ul class="liProjects">
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto1.png" alt="Project 1">
+            </div>
+            <div class="card-back">
+              <h1>Disney + on AEM</h1>
+              <p>Designed and implemented a Disney+ test web on AEM, using technologies like JS, CSS and HTML</p>
+              <p><strong>2021</strong></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto2.png" alt="Project 2">
+            </div>
+            <div class="card-back">
+              <h1>Employees schedule management</h1>
+              <p>App to track and manage the time each employee spends on different projects.</p>
+              <p><strong>2021</strong></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto3.png" alt="Project 2">
+            </div>
+            <div class="card-back">
+              <h1>Self tracker app</h1>
+              <p>App to save, rate, and get recommendations for books, movies, series, and video games based on your preferences.</p>
+              <p><strong>2025</strong></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto4.png" alt="Project 2">
+            </div>
+            <div class="card-back">
+              <h1>Webs for clients</h1>
+              <p>Building custom websites tailored to each client's needs, allowing full flexibility and unique designs for freelance projects.</p>
+              <p><strong>2020/2025</strong></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto5.png" alt="Project 2">
+            </div>
+            <div class="card-back">
+              <h1>Web menu</h1>
+              <p>Creating and managing digital restaurant menus, allowing clients to easily update dishes, prices, and categories for their business.</p>
+              <p><strong>2024</strong></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto6.png" alt="Project 2">
+            </div>
+            <div class="card-back">
+              <h1>App for streamers</h1>
+              <p>App for streamers to create interactive games and activities, allowing their viewers to participate live and make the streaming experience more engaging and fun.</p>
+              <p><strong>2025</strong></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto7.png" alt="Project 2">
+            </div>
+            <div class="card-back">
+              <h1>Web design</h1>
+              <p>Design and development of fully customized websites, tailored to each client's needs and style, ensuring unique and flexible solutions for every project.</p>
+              <p><strong>2022/2025</strong></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" onclick="this.classList.toggle('is-flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="proyecto8.png" alt="Project 2">
+            </div>
+            <div class="card-back">
+              <h1>IT Support</h1>
+              <p>Providing IT support services to help clients resolve technical issues, maintain systems, and ensure smooth operation of their technology infrastructure.</p>
+              <p><strong>2016/2019</strong></p>
+            </div>
+          </div>
+        </li>
+        <!-- Más tarjetas -->
+      </ul>
+    </section>
+    <section id="about" class="about-me">
+      <div class="about-container">
+        <h2>About Me</h2>
+        <div class="about-cards">
+          <div class="about-card">
+            <h3>Professional Experience</h3>
+            <p>With over 3 years of experience, I have worked on projects that combine creative design and clean code.</p>
+          </div>
+          <div class="about-card">
+            <h3>Skills</h3>
+            <p>Specialized in HTML, CSS, JavaScript, React, and Angular, with experience in platforms like AEM.</p>
+          </div>
+          <div class="about-card">
+            <h3>Philosophy</h3>
+            <p>I believe in the importance of collaboration and innovation to solve complex problems.</p>
+          </div>
+          <div class="about-card">
+            <h3>Interests</h3>
+            <p>Outside of work, I enjoy exploring new technologies, reading about design, and hiking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="skills" class="skills-section">
+      <h2>Skills</h2>
+
+      <div class="skills-container">
+        <!-- Columna de Habilidades Técnicas -->
+        <div class="skills-column">
+          <h3>Technical Skills</h3>
+          <div class="technical-skills">
+            <div class="technical-skill-card">
+              <i class="fab fa-html5"></i>
+              <p>HTML</p>
+            </div>
+            <div class="technical-skill-card">
+              <i class="fab fa-css3-alt"></i>
+              <p>CSS</p>
+            </div>
+            <div class="technical-skill-card">
+              <i class="fab fa-js"></i>
+              <p>JavaScript</p>
+            </div>
+            <div class="technical-skill-card">
+              <i class="fa-brands fa-react"></i>
+              <p>React</p>
+            </div>
+            <div class="technical-skill-card">
+              <i class="fa-brands fa-angular"></i>
+              <p>Angular</p>
+            </div>
+            <div class="technical-skill-card">
+              <i class="fab fa-node-js"></i>
+              <p>Node.js</p>
+            </div>
+            <div class="technical-skill-card">
+              <i class="fas fa-layer-group"></i>
+              <p>AEM</p>
+            </div>
+            <div class="technical-skill-card">
+              <i class="fab fa-git-alt"></i>
+              <p>Git</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Línea divisoria vertical -->
+        <div class="divider-vertical"></div>
+
+        <!-- Columna de Habilidades Blandas -->
+        <div class="skills-column">
+          <h3>Soft Skills</h3>
+          <div class="soft-skills">
+            <div class="soft-skill-card">
+              <i class="fas fa-comments"></i>
+              <p>Communication</p>
+            </div>
+            <div class="soft-skill-card">
+              <i class="fas fa-users"></i>
+              <p>Teamwork</p>
+            </div>
+            <div class="soft-skill-card">
+              <i class="fas fa-lightbulb"></i>
+              <p>Problem Solving</p>
+            </div>
+            <div class="soft-skill-card">
+              <i class="fas fa-clock"></i>
+              <p>Time Management</p>
+            </div>
+            <div class="soft-skill-card">
+              <i class="fas fa-brain"></i>
+              <p>Critical Thinking</p>
+            </div>
+            <div class="soft-skill-card">
+              <i class="fas fa-handshake"></i>
+              <p>Collaboration</p>
+            </div>
+            <div class="soft-skill-card">
+              <i class="fas fa-tasks"></i>
+              <p>Organization</p>
+            </div>
+            <div class="soft-skill-card">
+              <i class="fas fa-heart"></i>
+              <p>Empathy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>    
+    
+    <section id="contact" class="contact">
+        <div class="contact-info">
+            <img src="" alt="">
+            <img src="" alt="">
+            <img src="" alt="">
+            <img src="" alt="">
+        </div>
+    </section>
+    <footer>
+        <div class="footer-info">
+            <p>© 2025 Marcos Bonilla</p>
+        </div>
+    </footer>
+    <script src="index.js" defer></script>
+</body>
+</html>

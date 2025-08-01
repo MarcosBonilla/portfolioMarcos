@@ -1,0 +1,631 @@
+/* Variables globales */
+:root {
+  --color-primary: #4CAF50;
+  --color-secondary: #FFC107;
+  --color-bg-dark: #121212;
+  --color-bg-light: #F5F5F5;
+  --color-bg-secondary: #181818; /* Nuevo color de fondo secundario */
+  --color-text-main: #FFFFFF;
+  --color-text-secondary: #B0BEC5;
+  --color-border: #333333;
+  --color-shadow: rgba(0, 0, 0, 0.2);
+  --radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+/* Estilos globales */
+html {
+    scroll-behavior: smooth;
+  }
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-main);
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-main);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 6px var(--color-shadow);
+}
+
+header .logo img {
+  width: 40px;
+}
+
+header .menu-toggle {
+  display: none;
+  font-size: 30px;
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+header .menu-items {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+header .menu-items a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+header .menu-items a:hover {
+  color: var(--color-primary);
+}
+
+/* Menú móvil */
+@media (max-width: 768px) {
+
+  header {
+    justify-content: space-between;
+    padding: 1rem;
+    height: 85px;
+  }
+
+  header .menu-toggle {
+    background: none;
+    display: block; /* Muestra el botón hamburguesa */
+    position: fixed; /* Fija el botón para que siempre sea visible */
+    top: 20px; /* Ajusta según sea necesario */
+    right: 20px; /* Ajusta según sea necesario */
+    z-index: 1001; /* Asegura que esté por encima del menú */
+    font-size: 30px;
+    color: var(--color-text-main);
+    cursor: pointer;
+  }
+
+  header .menu-items {
+    display: none; /* Oculta el menú por defecto */
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: var(--color-bg-dark);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 1000;
+    transform: translateX(100%); /* Oculto por defecto */
+    transition: transform 0.4s ease-in-out;
+  }
+
+  header .menu-items.show {
+    display: flex; /* Muestra el menú cuando se activa */
+    transform: translateX(0); /* Desplaza el menú a la vista */
+  }
+}
+
+/* Elemento activo */
+.menu-items a.active {
+    color: #ff6600;
+    font-weight: bold;
+}
+
+/* Sticky header */
+header.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+/* Main Section */
+
+/* Home Section */
+#home {
+  padding: 4rem 2rem;
+  background: var(--color-bg-dark); /* Fondo negro */
+  color: var(--color-text-main); /* Texto blanco */
+  margin-top: 80px; /* Ajusta según el tamaño del header */
+  min-height: 100vh; /* Ocupa toda la pantalla */
+}
+
+.home-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 250px;
+  height: 250px;
+}
+
+.photo-background {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-primary); /* Fondo verde */
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.profile-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  z-index: 2;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.home-text {
+  max-width: 600px;
+  text-align: left;
+}
+
+.home-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-main); /* Texto blanco */
+}
+
+.home-text .name {
+  color: var(--color-primary); /* Verde para destacar el nombre */
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--color-text-secondary); /* Gris claro */
+  margin-bottom: 1rem;
+}
+
+.description {
+  font-size: 1rem;
+  color: var(--color-text-main); /* Texto blanco */
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primary); /* Fondo verde */
+  color: var(--color-text-main); /* Texto blanco */
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #3a9e42; /* Verde más oscuro al pasar el cursor */
+}
+
+@media (max-width: 768px) {
+  .home-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .home-text {
+    text-align: center;
+  }
+
+  
+}
+
+
+/* Proyectos */
+.projects {
+  width: 100%;
+  padding: 100px 20px;
+  background-color: var(--color-bg-secondary); /* Fondo secundario */
+  color: var(--color-text-main); /* Texto blanco */
+  display: flex;
+  justify-content: center;
+  min-height: 100vh; /* Ocupa toda la pantalla */
+}
+
+/* Título de la sección Projects */
+.projects {
+  position: relative; /* Necesario para posicionar el título */
+  padding-top: 80px; /* Espacio para el título */
+}
+
+.projects-title {
+  position: absolute;
+  top: 20px; /* Ajusta según sea necesario */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: var(--color-bg-light); /* Verde */
+  text-align: center;
+  z-index: 1; /* Asegura que el título esté encima de las tarjetas */
+}
+
+/* Contenedor de las tarjetas */
+.projects .liProjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Ajusta automáticamente el número de columnas */
+  gap: 30px; /* Espaciado entre las tarjetas */
+  max-width: 1200px;
+  width: 100%;
+  justify-items: center; /* Centra las tarjetas horizontalmente */
+  list-style: none;
+  margin: 0 auto; /* Centra el contenedor */
+  padding: 0;
+}
+
+/* Tarjetas */
+.projects .card {
+  background-color: transparent;
+  width: 100%;
+  aspect-ratio: 4 / 3; /* Mantiene la proporción de las tarjetas */
+  perspective: 1000px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.projects .card:hover .card-inner,
+.projects .card.is-flipped .card-inner {
+  transform: rotateY(180deg); /* Gira la tarjeta */
+}
+
+/* Interior de las tarjetas */
+.projects .card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d; /* Habilita el efecto 3D */
+  transition: transform 0.8s ease; /* Transición suave */
+}
+
+/* Caras de las tarjetas */
+.projects .card-front,
+.projects .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* Oculta la cara trasera cuando no está visible */
+  border-radius: 10px; /* Bordes redondeados */
+  overflow: hidden;
+}
+
+.projects .card-front {
+  background-color: var(--color-bg-dark); /* Fondo negro */
+}
+
+.projects .card-back {
+  background-color: var(--color-bg-dark); /* Fondo negro */
+  color: var(--color-text-main); /* Texto blanco */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transform: rotateY(180deg); /* Gira la cara trasera */
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra para dar profundidad */
+}
+
+.projects .card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.projects .card-back h1 {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--color-primary); /* Verde */
+  margin-bottom: 10px;
+}
+
+.projects .card-back p {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-secondary); /* Gris claro */
+}
+
+/* Responsive */
+@media screen and (max-width: 992px) {
+    .projects .liProjects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .projects .card-back h1 {
+        font-size: 18px;
+    }
+
+    .projects .card-back p {
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .projects .liProjects {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .projects .card-back h1 {
+        font-size: 16px;
+    }
+
+    .projects .card-back p {
+        font-size: 12px;
+    }
+}
+
+.about-me {
+  padding: 4rem 2rem;
+  background-color: var(--color-bg-dark); /* Fondo blanco */
+  color: var(--color-text-secondary); /* Texto gris claro */
+  text-align: center;
+  min-height: 100vh; /* Ocupa toda la pantalla */
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--color-bg-light);
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+/* About Me Cards */
+.about-card {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-main);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 8px var(--color-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.about-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+}
+
+.about-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px var(--color-shadow);
+}
+
+/* Skills Section */
+.skills-section {
+  padding: 60px 20px;
+  background: var(--color-bg-secondary); /* Fondo secundario */
+  text-align: center;
+  min-height: 100vh; /* Ocupa toda la pantalla */
+}
+
+.skills-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Columna de habilidades */
+.skills-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.skills-column h3 {
+  font-size: 1.8rem;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+/* Línea divisoria vertical */
+.divider-vertical {
+  width: 2px;
+  height: 100%;
+  background: var(--color-border);
+}
+
+/* Technical Skills */
+.technical-skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.technical-skill-card {
+  background: var(--color-bg-dark);
+  color: var(--color-text-main);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 8px var(--color-shadow);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.technical-skill-card i {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.technical-skill-card p {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.technical-skill-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px var(--color-shadow);
+}
+
+/* Soft Skills */
+.soft-skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.soft-skill-card {
+  background: var(--color-bg-dark);
+  color: var(--color-text-main);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 8px var(--color-shadow);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.soft-skill-card i {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.soft-skill-card p {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.soft-skill-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px var(--color-shadow);
+}
+
+/* Media Queries */
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+  .skills-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .divider-vertical {
+    display: none; /* Oculta la línea divisoria vertical */
+  }
+
+  .skills-column {
+    width: 100%;
+  }
+
+  .technical-skills,
+  .soft-skills {
+    grid-template-columns: repeat(1, 1fr); /* Una columna para las tarjetas */
+  }
+
+  .skills-column h3 {
+    font-size: 1.5rem;
+  }
+
+  .technical-skill-card,
+  .soft-skill-card {
+    padding: 15px;
+  }
+
+  .technical-skill-card i,
+  .soft-skill-card i {
+    font-size: 1.8rem;
+  }
+
+  .technical-skill-card p,
+  .soft-skill-card p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Smartphones */
+@media screen and (max-width: 480px) {
+  .skills-section {
+    padding: 40px 10px;
+  }
+
+  .skills-column h3 {
+    font-size: 1.3rem;
+  }
+
+  .technical-skill-card,
+  .soft-skill-card {
+    padding: 10px;
+  }
+
+  .technical-skill-card i,
+  .soft-skill-card i {
+    font-size: 1.5rem;
+  }
+
+  .technical-skill-card p,
+  .soft-skill-card p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Footer */
+footer {
+  background-color: var(--color-bg-dark); /* Fondo negro */
+  color: var(--color-text-secondary); /* Texto gris claro */
+  text-align: center;
+  padding: 1rem 0;
+}
+
+footer a {
+  color: var(--color-primary); /* Verde */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #3a9e42; /* Verde más oscuro */
+}
